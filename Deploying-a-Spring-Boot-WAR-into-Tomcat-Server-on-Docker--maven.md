@@ -48,7 +48,30 @@ public class Application extends SpringBootServletInitializer {
 ```
 
 4. `mvn clean package`
-5. deploy war to tomcat:  
+5. deploy war to tomcat:8.5 (It is with jdk 1.8):  
 `docker run -it --rm -p 8888:8080 -v /path/to/your/app.war:/usr/local/tomcat/webapps/app.war  --name tomcat1  tomcat:8.5`
-6. Check if is it working by typing 
+6. Check if is it working by typing in your browser 
 localhost:8888/app/
+7. To run your app as main -> just by typing ip address:port/ you have to overwrite ROOT.war  
+```
+docker run -it --rm -p 8888:8080 
+-v /your/App.war:/usr/local/tomcat/webapps/ROOT.war 
+-v /your/App:/usr/local/tomcat/webapps/ROOT  
+--name tomcat1  tomcat:8.5
+```
+8. you can create docker-compose.yml
+```
+version: '1'
+services:
+  web:
+    image: tomcat:8.5
+    ports:
+    - "8080:8080"
+    volumes:
+    - ./target/App.war:/usr/local/tomcat/webapps/ROOT.war
+    - ./target/App:/usr/local/tomcat/webapps/ROOT
+```
+
+and run your App from maven project Directory by typing: 
+`docker run --rm -it -v $(pwd):/project -w /project maven mvn package && docker-compose up`
+
