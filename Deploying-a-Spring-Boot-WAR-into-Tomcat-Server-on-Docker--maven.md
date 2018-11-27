@@ -64,7 +64,7 @@ docker run -it --rm -p 8888:8080
 version: '1'
 services:
   web:
-    image: tomcat:8.5
+    image: tomcat:version 
     ports:
     - "8080:8080"
     volumes:
@@ -72,6 +72,8 @@ services:
     - ./target/App:/usr/local/tomcat/webapps/ROOT
 ```
 
-and run your App from maven project Directory by typing: 
+and run your App from maven project Directory where you store docker-compose.yml and type:  
+`docker-compose up`  
+or if you want build into docker type:  
 `docker run --rm -it -v $(pwd):/project -w /project maven mvn package && docker-compose up`
 
